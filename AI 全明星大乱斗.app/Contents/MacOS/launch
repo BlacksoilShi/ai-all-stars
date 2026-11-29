@@ -1,7 +1,7 @@
 #!/bin/zsh
 set -eu
 bin_dir=${0:A:h}
-cd "$bin_dir/../../../.."
+cd "$bin_dir/../../.."
 if [[ -x "$bin_dir/raea" ]]; then
   player="$bin_dir/raea"
 else
