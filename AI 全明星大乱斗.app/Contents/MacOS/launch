@@ -1,0 +1,11 @@
+#!/bin/zsh
+set -eu
+bin_dir=${0:A:h}
+cd "$bin_dir/../../../.."
+if [[ -x "$bin_dir/raea" ]]; then
+  player="$bin_dir/raea"
+else
+  export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+  player=$(command -v raea) || { echo "请安装 raea，并将它加入 PATH。" >&2; exit 1; }
+fi
+exec "$player" play compositions/ai-all-stars.tsx --size 1600x900 --input "$@"

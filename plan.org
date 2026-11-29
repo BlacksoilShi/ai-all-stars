@@ -1,0 +1,59 @@
+#+TITLE: 硅基大乱斗 · AI ALL-STARS (V4 街机手感重塑 & 双标杆完成版)
+#+TODO: TODO MAKING REVIEW | DONE DROPPED
+
+* Phase 0 · 17 位核心全明星（9 真人 + 8 模型娘）纯 1v1 设定初稿
+** DONE [#A] 完成 9 位真人掌门极客 + 8 位顶流模型娘 + 4 舞台 + 纯 1v1 选人/HUD 设定图 [4/4] :design:
+:PROPERTIES:
+:ID:       t-as01dsgn
+:END:
+- [X] 砍掉援护与冷门角色，锁定「9 真人 + 8 模型娘」共 17 人纯 1v1 宿敌名单
+- [X] 完成原版 V3 Tibo & Poteto 以及 15 位全明星（含红围巾豆包、蓝西装梁文锋、苏妈、金链小扎等）立绘与肖像
+- [X] 归一化角色真实头身比例与 Flood-Fill 外轮廓清晰抠像
+- [X] 优化 macOS 启动器与可玩窗口打包 (`out/AI-All-Stars.app`)
+
+* Phase 1 · V4 核心战斗手感重塑 + Tibo & Poteto 双角色 20 帧标杆级精修 [4/4]
+** DONE [#A] Tibo (H01) 与 Poteto (H02) 20+ 像素动作帧重绘与全幅 Cut-In 实装 :art:
+:PROPERTIES:
+:ID:       t-as02art
+:END:
+- [X] 修复脚底锚点基准线 (`ay = h - 1`)，消除浮空与中心对齐错位
+- [X] 补齐对偶迈步走、完整 H02 原画低蹲、团膝跳跃起落、木槌四段挥砸、受击/格挡/倒地 `@_@` 晕眩帧与双帧胜利姿势
+- [X] 实装原版全屏像素超杀特写立绘 (`cutin_H01.png` / `cutin_H02.png`) 与柴犬 (`shiba_*` + `BARK!`) / 像素土豆道具 (`proj_potato.png`)
+
+** DONE [#A] 战斗引擎与练习场系统彻底重做 (engine.ts & select-view.tsx) :engine:
+:PROPERTIES:
+:ID:       t-as03engn
+:END:
+- [X] `6f` 输入缓冲（含 Hitstop/超杀冻结期间采样），杜绝吞键
+- [X] 全技能精确 AABB Hitbox/Hurtbox 判定、飞行道具对波互抵 (`projectile clash`) 与多段打击节奏 (`multiHits`)
+- [X] `knockdown` 倒地弹出与 `14f` 起身无敌保护、击中震颤 (`hitShudder`) 与 `15s` Attract Showcase 延迟
+- [X] 修复 `flowMachine` 初次锁人跳转问题；新增两步自选对手 (`AI / 2P`) 与 `Tab` 循环切换「练习沙盒模式 (`TRAINING`: 自动回血回气 + `[F1/H]` 判定框开关 + `[F2/T]` 木桩状态切换)」
+- [X] 空格键回归跳跃 (`K / 空格` 跳)
+
+** DONE [#A] 战斗渲染、纯粹像素特效与克制型街机 HUD (battle-view.tsx) :vfx:
+:PROPERTIES:
+:ID:       t-as04vfx
+:END:
+- [X] 严格按招式映射全部 20+ 动作帧，消除 `t_launch` 误绑站立击问题
+- [X] 清除廉价矢量月牙与大激光多边形，全面改用 `crispEdges` 像素拳风残影、星芒爆裂火花、起跳/落地像素烟尘与 Tibo/Poteto 专属气场
+- [X] 清除无意义 `SPECIAL ART` 飘字，升级独立高精度连段计数与伤害统计 (`X HITS !! / XXX DAMAGE`) + 克制型底部按键提示带
+- [X] 调优音频 `<Mix ceiling={-1.0} />` 与 BGM/爆发音效比例，通过 `raea check` (`-14.5 LUFS, 0 errors, 0 warns`) 与 `--offscreen` Playtest
+- [X] V5 操作歧义与衔接重塑：保留 `S` 深蹲（全 17 位角色压低蹲帧至 ~72-78%，对齐 H01 起跳锚点），实装 `Shift` 主动举盾 + 近身拉后自动举盾与 `S+Shift` 蹲防光盾、`airKick` 落地取消 + `4f` 落地屈膝缓冲与招式收招三阶段平滑过渡
+- [X] V6 血条可读性与防无限连重塑：双方统一高对比翠绿血条 + 明黄扣血拖尾 + `roundOver` 清空修正；修复土豆等飞行道具无限穿刺多段，加入伤害递减、受击硬直衰减、6/9 Hit 强制吹飞脱出无敌、`18f` 起身无敌，并将 `[O]` 爆气脱身阈值降至 `45` 护盾 + HUD 闪烁解围提示
+- [X] V7 瞬步与 Poteto 超杀碰撞修复：修复 `[L]` 瞬步首帧速度被移动逻辑清零 bug（保留 Frame-1 突发位移 + `14f` 全程无敌 + 无推箱阻挡绕背 + 2f 残影生成）；H02 土豆大招改为前向 4 颗带同组去重 `groupId` 与 1 次弹跳上限，单波最多仅结算 1 次伤害且绝不无限弹跳
+- [X] V8 组一角色重设实装（Tibo Codex RESET & Poteto xAI GrokBot App）：新增 8 个 16-bit 像素道具/多形态质感 GrokBot 图标与暗黑 App 卡片精灵（`prop_reset_btn`、黑曜石白眼旗舰球 `prop_grokbot_ink`、蓝云朵/橙水滴/粉四叶花/绿六边/紫卵石五彩立白眼 Bot 与暗黑 App 卡片）；实装 Tibo `QUOTA` 三格槽 + Worktree 异步双斩 + `Hot-Reload` 取消 + `git merge` 瞬移斩 + `MERGE CONFLICT` 反制 + `tibo.dog` 1气 + `GLOBAL RESET!!` 3气全员重置红键；实装 Poteto `xAI GrokBot` 架构师、保留 `U` 弹跳土豆、新增 `GROKBOT.app` 0~4 队列随身悬浮与 `→U` 发射、`Guardrail Verify` 40% 黄血回滚、`GROKBOT RAID` 与 `GROKBOT APOCALYPSE` 蜂群 App 饱和轰炸 + `空中U` 拓展
+
+* Phase 2 · 后续逐对全明星角色精修（按 Tibo & Poteto 双标杆逐步推进）
+** DONE [#A] 组二角色多帧动作、专属超杀 Cut-In 与招式手感实装（H03 山姆·奥特曼 True Ultraman + H04 达里奥 Bare-Handed Dario V9） :polish:
+CLOSED: [2026-11-25 Tue 12:00]
+:PROPERTIES:
+:ID:       t-as05pair2
+:END:
+- [X] V9 组二角色 V2 精修重绘与硬核实装：重绘并烘焙 `H03 山姆·奥特曼`（清瘦知性轮廓 + 钴蓝背包 + 世界币银球 + 变身真·奥特曼 14 帧套件 + 胸口六瓣 OpenAI 青蓝彩色计时器 + 横向 `640×176` Cut-In）与 `H04 达里奥`；实装 H03 `STRAWBERRY / 融化显卡` 三段蓄能、`↓U` 喊话 `[L]` 瞬步取消、`U` 世界币环球激光、`→U` 蓝背包 / 奥特飞踢、`I` 95% 员工联名补满草莓、`↓I` 12 秒真·变身奥特曼与全屏 `$7T` 斯派修姆光线；实装 H04 `P(doom)%` 末日概率槽、`U` Claude Spark 星火二段加速、`→U` 合拢 `Guardrail Crush` 双壁、`↓U` 16 帧礼貌拒答反制（`+25% P(doom)`）、`空+U` 金门大桥震波、`I` 一键封号 `3 秒禁用 [U]`、`↓I` `ASL-4` 末日领域 `*` 星火引爆。
+- [X] V9.5 统一全明星 3 头身美术规格 & 真人照片校准（2026-11-25 12:37）：锁定 `CHARACTER_ART_SPEC.md`（对齐 Tibo/Poteto 约 3 头身 Q 版街机比例、站姿 `114 px`、高饱和斜纹 `96×96` 头像与街机动画像素 `640×176` Cut-In），重绘烘焙 **`H03` 山姆 V3 & SD 真·奥特曼 V3（`114 px / 118 px`）** 与 **基于 Wikimedia TechCrunch 真人照校准的 `H04` 达里奥 V4（深色圆框眼镜 + 高宽额头紧卷发 + 圆润学者面孔 + 灰蓝敞领衬衫白T + 纯空手，`114 px`）**；通过 `verify_v9_group2.ts`、`verify_v8_mechanics.ts`、`raea check`（`0 errors, 0 warns, 0 notes, -14.2 LUFS`）与 12 秒 offscreen 压测（`720 / 720`, `error: null`, `step_ms p50 = 0.79 ms`）。
+
+** TODO [#A] 第三组角色多帧动作、专属超杀 Cut-In 与招式手感精修（H05 梁文锋 + H06 黄仁勋） :polish:
+:PROPERTIES:
+:ID:       t-as05pair3
+:END:
+- [ ] 待精修序列：`H05 梁文锋（含面部精修） + H06 老黄`、`H07 苏妈 + H08 老马`、`H09 小扎 + M01 GPT白龙娘` 等

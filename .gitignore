@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+node_modules/
+/web/dist/
+/.raea/record/
+/out/*
+!/out/.gitkeep
+!/out/ai-all-stars-trailer.mp4
+!/out/ai-all-stars-trailer-web.mp4
+/AI 全明星大乱斗.app/Contents/MacOS/*
+!/AI 全明星大乱斗.app/Contents/MacOS/launch
+/AI 全明星大乱斗.app/Contents/share

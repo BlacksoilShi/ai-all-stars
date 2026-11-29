@@ -1,0 +1,246 @@
+{
+  "proj_slash": {
+    "w": 44,
+    "h": 35
+  },
+  "proj_orb_beam": {
+    "w": 37,
+    "h": 33
+  },
+  "proj_hex_pulse": {
+    "w": 40,
+    "h": 35
+  },
+  "proj_kline": {
+    "w": 45,
+    "h": 34
+  },
+  "proj_gpu_chip": {
+    "w": 36,
+    "h": 32
+  },
+  "proj_amd_wafer": {
+    "w": 36,
+    "h": 36
+  },
+  "prop_mi300x_chip": {
+    "w": 54,
+    "h": 54
+  },
+  "proj_cybertruck": {
+    "w": 135,
+    "h": 52
+  },
+  "prop_mechazilla": {
+    "w": 71,
+    "h": 94
+  },
+  "proj_starship": {
+    "w": 29,
+    "h": 66
+  },
+  "proj_sink": {
+    "w": 48,
+    "h": 40
+  },
+  "proj_mma_wave": {
+    "w": 46,
+    "h": 32
+  },
+  "proj_blossom": {
+    "w": 38,
+    "h": 32
+  },
+  "proj_book_page": {
+    "w": 30,
+    "h": 30
+  },
+  "proj_star4": {
+    "w": 32,
+    "h": 32
+  },
+  "proj_bat": {
+    "w": 53,
+    "h": 34
+  },
+  "proj_spinner": {
+    "w": 39,
+    "h": 40
+  },
+  "proj_chat_bubble": {
+    "w": 40,
+    "h": 34
+  },
+  "proj_fan": {
+    "w": 33,
+    "h": 36
+  },
+  "proj_prism": {
+    "w": 54,
+    "h": 33
+  },
+  "proj_seal_trap": {
+    "w": 48,
+    "h": 27
+  },
+  "prop_rice_bowl": {
+    "w": 27,
+    "h": 33
+  },
+  "prop_reset_btn": {
+    "w": 36,
+    "h": 32
+  },
+  "prop_grokbot_ink": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_cyan": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_egg": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_pink": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_mint": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_purple": {
+    "w": 28,
+    "h": 28
+  },
+  "prop_grokbot_app": {
+    "w": 40,
+    "h": 32
+  },
+  "prop_strawberry": {
+    "w": 24,
+    "h": 24
+  },
+  "prop_ultra_slash": {
+    "w": 32,
+    "h": 32
+  },
+  "prop_claude_spark": {
+    "w": 32,
+    "h": 32
+  },
+  "prop_golden_gate": {
+    "w": 48,
+    "h": 30
+  },
+  "prop_ban_notice": {
+    "w": 36,
+    "h": 26
+  },
+  "proj_whale": {
+    "w": 48,
+    "h": 28
+  },
+  "prop_mit_monolith": {
+    "w": 38,
+    "h": 44
+  },
+  "prop_dgx_oven": {
+    "w": 44,
+    "h": 42
+  },
+  "proj_dgx_pan": {
+    "w": 40,
+    "h": 22
+  },
+  "proj_blackwell_nuke": {
+    "w": 34,
+    "h": 42
+  },
+  "proj_potato": {
+    "w": 22,
+    "h": 27
+  },
+  "shiba_sit1": {
+    "w": 43,
+    "h": 52
+  },
+  "shiba_sit2": {
+    "w": 46,
+    "h": 52
+  },
+  "shiba_run1": {
+    "w": 68,
+    "h": 49
+  },
+  "shiba_run2": {
+    "w": 56,
+    "h": 52
+  },
+  "shiba_pounce": {
+    "w": 70,
+    "h": 51
+  },
+  "proj_llama_wave": {
+    "w": 41,
+    "h": 36
+  },
+  "proj_llama_herd": {
+    "w": 52,
+    "h": 48
+  },
+  "proj_dragon_crystal": {
+    "w": 31,
+    "h": 32
+  },
+  "prop_dragon_pillar": {
+    "w": 17,
+    "h": 64
+  },
+  "proj_tome_page": {
+    "w": 41,
+    "h": 32
+  },
+  "prop_giant_tome": {
+    "w": 47,
+    "h": 56
+  },
+  "prop_gemini_meteor": {
+    "w": 53,
+    "h": 54
+  },
+  "prop_blood_moon": {
+    "w": 61,
+    "h": 62
+  },
+  "prop_giant_whale_jaw": {
+    "w": 81,
+    "h": 90
+  },
+  "proj_drool_drop": {
+    "w": 41,
+    "h": 28
+  },
+  "prop_qwen_hex": {
+    "w": 49,
+    "h": 54
+  },
+  "prop_kimi_moon": {
+    "w": 53,
+    "h": 56
+  },
+  "proj_crimson_spark": {
+    "w": 46,
+    "h": 46
+  },
+  "prop_geoblock_gate": {
+    "w": 96,
+    "h": 70
+  },
+  "prop_ban_seal": {
+    "w": 46,
+    "h": 46
+  }
+}
